@@ -532,6 +532,10 @@ value:
     '@type': Score
     tag: TB_ALIGNED_DKIM
     score: -15.0
+  mozmail-relay-dkim:
+    '@type': Score
+    tag: MOZMAIL_RELAY_DKIM
+    score: -5.0
 ---
 '@type': upsert
 object: SpamRule
@@ -551,4 +555,18 @@ value:
             location == 'dkim_pass' && value == from.domain
             && (value == 'thunderbird.net' || value == 'auth.tb.pro')
           then: "'TB_ALIGNED_DKIM'"
+      else: 'false'
+  mozmail-relay-dkim:
+    '@type': Domain
+    name: MOZMAIL-RELAY-DKIM
+    description: Reduce the spam score for Firefox Relay masks signed by mozmail.com.
+    enable: true
+    priority: 0
+    condition:
+      match:
+        '0':
+          if: >-
+            location == 'dkim_pass' && value == 'mozmail.com'
+            && (from.domain == 'mozmail.com' || ends_with(from.domain, '.mozmail.com'))
+          then: "'MOZMAIL_RELAY_DKIM'"
       else: 'false'
