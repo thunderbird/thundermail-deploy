@@ -79,6 +79,10 @@ spec:
                 ) = $values.authBanRateCount
                 |
                 (
+                  .. | select(. == "__EMAIL_MAX_MAILBOXES__")
+                ) = $values.emailMaxMailboxes
+                |
+                (
                   .. | select(. == "__SCAN_BAN_RATE_COUNT__")
                 ) = $values.scanBanRateCount
                 |
