@@ -20,7 +20,6 @@ data:
     dnsManagement: Automatic
     dnsPublishSpf: true
     authBanRateCount: 500
-    emailMaxMailboxes: 10000
     scanBanRateCount: 1000
     addressBookName: Thundermail Contacts
     dataRetention:
@@ -41,5 +40,5 @@ kind: ConfigMap
 metadata:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
-  name: stalwart-config-values-4t88m8bfb5
+  name: stalwart-config-values-56mmd85t5d
   namespace: thundermail

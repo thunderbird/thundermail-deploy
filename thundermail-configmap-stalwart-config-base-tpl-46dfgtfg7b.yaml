@@ -112,14 +112,6 @@ data:
           cleartext: false
       providerInfo: {}
     ---
-    # Maximum number of mail folders (mailboxes) per account, enforced on IMAP
-    # CREATE/RENAME and JMAP Mailbox/set. This is not the limit on how many email
-    # addresses a user can create (that is Plan.mail_address_count in accounts).
-    '@type': update
-    object: Email
-    value:
-      maxMailboxes: __EMAIL_MAX_MAILBOXES__
-    ---
     '@type': update
     object: AddressBook
     value:
@@ -528,10 +520,45 @@ data:
     '@type': update
     object: DataRetention
     value: __DATA_RETENTION__
+    ---
+    '@type': update
+    object: SpamSettings
+    value:
+      scoreSpam: __SPAM_SCORE__
+    ---
+    '@type': upsert
+    object: SpamTag
+    matchOn:
+      - tag
+    value:
+      tb-aligned-dkim:
+        '@type': Score
+        tag: TB_ALIGNED_DKIM
+        score: -15.0
+    ---
+    '@type': upsert
+    object: SpamRule
+    matchOn:
+      - name
+    value:
+      tb-aligned-dkim:
+        '@type': Domain
+        name: TB-ALIGNED-DKIM
+        description: Apply the Thunderbird sender score to exact From-domain matches with a passing DKIM signature.
+        enable: true
+        priority: 0
+        condition:
+          match:
+            '0':
+              if: >-
+                location == 'dkim_pass' && value == from.domain
+                && (value == 'thunderbird.net' || value == 'auth.tb.pro')
+              then: "'TB_ALIGNED_DKIM'"
+          else: 'false'
 immutable: true
 kind: ConfigMap
 metadata:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
-  name: stalwart-config-base-tpl-d6ctfhkgd9
+  name: stalwart-config-base-tpl-46dfgtfg7b
   namespace: thundermail
