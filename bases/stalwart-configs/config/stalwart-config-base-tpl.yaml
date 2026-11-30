@@ -517,3 +517,38 @@ value:
 '@type': update
 object: DataRetention
 value: __DATA_RETENTION__
+---
+'@type': update
+object: SpamSettings
+value:
+  scoreSpam: __SPAM_SCORE__
+---
+'@type': upsert
+object: SpamTag
+matchOn:
+  - tag
+value:
+  tb-aligned-dkim:
+    '@type': Score
+    tag: TB_ALIGNED_DKIM
+    score: -15.0
+---
+'@type': upsert
+object: SpamRule
+matchOn:
+  - name
+value:
+  tb-aligned-dkim:
+    '@type': Domain
+    name: TB-ALIGNED-DKIM
+    description: Apply the Thunderbird sender score to exact From-domain matches with a passing DKIM signature.
+    enable: true
+    priority: 0
+    condition:
+      match:
+        '0':
+          if: >-
+            location == 'dkim_pass' && value == from.domain
+            && (value == 'thunderbird.net' || value == 'auth.tb.pro')
+          then: "'TB_ALIGNED_DKIM'"
+      else: 'false'

@@ -36,3 +36,5 @@ dataRetention:
     '@type': Daily
     hour: 4
     minute: 0
+spamPolicy:
+  scoreSpam: 8.0
