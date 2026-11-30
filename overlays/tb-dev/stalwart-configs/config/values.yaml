@@ -17,7 +17,6 @@ stalwartPgAdminUsername: neondb_owner
 dnsManagement: Automatic
 dnsPublishSpf: true
 authBanRateCount: 500
-emailMaxMailboxes: 10000
 scanBanRateCount: 1000
 addressBookName: Thundermail Contacts
 dataRetention:

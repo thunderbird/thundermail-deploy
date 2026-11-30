@@ -33,6 +33,10 @@ spec:
                 'load("/etc/stalwart-values/values.yaml") as $values
                 | select(.object != "DataRetention" or $values.dataRetention != null)
                 | select(
+                  $values.spamPolicy != null
+                  or (.object != "SpamSettings" and .object != "SpamTag" and .object != "SpamRule")
+                )
+                | select(
                   .object != "DnsServer"
                   or (.["@type"] == "upsert")
                   == (($values.dnsManagement // "Manual") == "Automatic")
@@ -79,10 +83,6 @@ spec:
                 ) = $values.authBanRateCount
                 |
                 (
-                  .. | select(. == "__EMAIL_MAX_MAILBOXES__")
-                ) = $values.emailMaxMailboxes
-                |
-                (
                   .. | select(. == "__SCAN_BAN_RATE_COUNT__")
                 ) = $values.scanBanRateCount
                 |
@@ -109,6 +109,10 @@ spec:
                 (
                   .. | select(. == "__DATA_RETENTION__")
                 ) = $values.dataRetention
+                |
+                (
+                  .. | select(. == "__SPAM_SCORE__")
+                ) = $values.spamPolicy.scoreSpam
                 |
                 with(
                   select(($values.dnsManagement // "Manual") == "Automatic");
