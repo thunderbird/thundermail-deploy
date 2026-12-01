@@ -336,7 +336,10 @@ data:
         enable: true
         level: info
         lossy: false
-        events: {}
+        events:
+          # Fires for every in-cluster client that calls Stalwart directly instead of
+          # through nginx (internal API clients, metrics scrape); pure noise.
+          http.x-forwarded-missing: true
         eventsPolicy: exclude
         '@type': Stdout
     ---
@@ -536,5 +539,5 @@ kind: ConfigMap
 metadata:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
-  name: stalwart-config-base-tpl-dfbd9dtmbc
+  name: stalwart-config-base-tpl-7cd5bc7g9g
   namespace: thundermail
