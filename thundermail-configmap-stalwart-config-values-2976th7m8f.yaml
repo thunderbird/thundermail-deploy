@@ -18,6 +18,7 @@ data:
     dnsManagement: Manual
     dnsPublishSpf: false
     authBanRateCount: 5000
+    emailMaxMailboxes: 10000
     scanBanRateCount: 1000
     addressBookName: Thundermail Address Book
     allowedIPs: {}
@@ -44,5 +45,5 @@ kind: ConfigMap
 metadata:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
-  name: stalwart-config-values-cgbfkmt459
+  name: stalwart-config-values-2976th7m8f
   namespace: thundermail

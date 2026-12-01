@@ -112,6 +112,14 @@ data:
           cleartext: false
       providerInfo: {}
     ---
+    # Maximum number of mail folders (mailboxes) per account, enforced on IMAP
+    # CREATE/RENAME and JMAP Mailbox/set. This is not the limit on how many email
+    # addresses a user can create (that is Plan.mail_address_count in accounts).
+    '@type': update
+    object: Email
+    value:
+      maxMailboxes: __EMAIL_MAX_MAILBOXES__
+    ---
     '@type': update
     object: AddressBook
     value:
@@ -525,5 +533,5 @@ kind: ConfigMap
 metadata:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
-  name: stalwart-config-base-tpl-km8c77bcfm
+  name: stalwart-config-base-tpl-d6ctfhkgd9
   namespace: thundermail
