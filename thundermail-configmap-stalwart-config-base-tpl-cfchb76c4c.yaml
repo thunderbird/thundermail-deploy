@@ -66,10 +66,7 @@ data:
         description: 'Accounts Keycloak OIDC directory'
         issuerUrl: '__OIDC_ISSUER_URL__'
         claimUsername: username
-        # Accounts owns the account description (display name) and sets it at
-        # account creation. Do not let Stalwart overwrite it from the OIDC `name`
-        # claim on login. Must be an explicit null: omitting it defaults to `name`.
-        claimName: null
+        claimName: name
     ---
     '@type': update
     object: Authentication
@@ -336,7 +333,10 @@ data:
         enable: true
         level: info
         lossy: false
-        events: {}
+        events:
+          # Fires for every in-cluster client that calls Stalwart directly instead of
+          # through nginx (internal API clients, metrics scrape); pure noise.
+          http.x-forwarded-missing: true
         eventsPolicy: exclude
         '@type': Stdout
     ---
@@ -536,5 +536,5 @@ kind: ConfigMap
 metadata:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
-  name: stalwart-config-base-tpl-dfbd9dtmbc
+  name: stalwart-config-base-tpl-cfchb76c4c
   namespace: thundermail
