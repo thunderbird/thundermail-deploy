@@ -107,11 +107,13 @@ spec:
             # We operate Stalwart behind a proxy that uses PROXY protocol. This means that in order
             # to get a good response from the /healthz endpoint, we have to include a PROXY header.
             # Kubernetes httpGet livenessProbes do not support this, so we instead use a basic port
-            # test to determine liveness.
-            tcpSocket:
-              port: 8080
+            # test to determine liveness. The port test runs over loopback inside the container
+            # (exec) rather than tcpSocket, so kubelet needs no network path to 8080.
+            exec:
+              command: ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
             initialDelaySeconds: 30
             periodSeconds: 10
+            timeoutSeconds: 3
           volumeMounts:
             - name: stalwart-config
               mountPath: /etc/stalwart/config.json
