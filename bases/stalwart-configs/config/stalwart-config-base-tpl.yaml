@@ -63,7 +63,10 @@ value:
     description: 'Accounts Keycloak OIDC directory'
     issuerUrl: '__OIDC_ISSUER_URL__'
     claimUsername: username
-    claimName: name
+    # Accounts owns the account description (display name) and sets it at
+    # account creation. Do not let Stalwart overwrite it from the OIDC `name`
+    # claim on login. Must be an explicit null: omitting it defaults to `name`.
+    claimName: null
 ---
 '@type': update
 object: Authentication
@@ -525,56 +528,3 @@ value:
 '@type': update
 object: DataRetention
 value: __DATA_RETENTION__
----
-'@type': update
-object: SpamSettings
-value:
-  scoreSpam: __SPAM_SCORE__
----
-'@type': upsert
-object: SpamTag
-matchOn:
-  - tag
-value:
-  tb-aligned-dkim:
-    '@type': Score
-    tag: TB_ALIGNED_DKIM
-    score: -15.0
-  mozmail-relay-dkim:
-    '@type': Score
-    tag: MOZMAIL_RELAY_DKIM
-    score: -5.0
----
-'@type': upsert
-object: SpamRule
-matchOn:
-  - name
-value:
-  tb-aligned-dkim:
-    '@type': Domain
-    name: TB-ALIGNED-DKIM
-    description: Apply the Thunderbird sender score to exact From-domain matches with a passing DKIM signature.
-    enable: true
-    priority: 0
-    condition:
-      match:
-        '0':
-          if: >-
-            location == 'dkim_pass' && value == from.domain
-            && (value == 'thunderbird.net' || value == 'auth.tb.pro')
-          then: "'TB_ALIGNED_DKIM'"
-      else: 'false'
-  mozmail-relay-dkim:
-    '@type': Domain
-    name: MOZMAIL-RELAY-DKIM
-    description: Reduce the spam score for Firefox Relay masks signed by mozmail.com.
-    enable: true
-    priority: 0
-    condition:
-      match:
-        '0':
-          if: >-
-            location == 'dkim_pass' && value == 'mozmail.com'
-            && (from.domain == 'mozmail.com' || ends_with(from.domain, '.mozmail.com'))
-          then: "'MOZMAIL_RELAY_DKIM'"
-      else: 'false'
