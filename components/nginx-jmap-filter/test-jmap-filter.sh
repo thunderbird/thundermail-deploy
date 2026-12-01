@@ -3,7 +3,7 @@ set -euo pipefail
 
 overlay=${1:?usage: $0 <overlay dir>}
 engine=${CONTAINER_ENGINE:-$(command -v podman || command -v docker)}
-image=${NGINX_IMAGE:-docker.io/library/nginx:1.31.9@sha256:08f354a3b44c422021a5c0f5efb3e27f8f90236b5447d3bac4053f5f50ab6760}
+image=${NGINX_IMAGE:-docker.io/library/nginx:1.31.10@sha256:a786635fd3c7b9a57ea089ab1c0713e510f3b548b65fe699ce3d59e4a926b37e}
 python=${PYTHON_IMAGE:-docker.io/library/python:3.13-slim}
 name=jmap-filter-$$
 containers=("$name-edge" "$name-mock" "$name-wsecho" "$name-eventsource")
