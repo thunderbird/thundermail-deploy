@@ -333,7 +333,10 @@ value:
     enable: true
     level: info
     lossy: false
-    events: {}
+    events:
+      # Fires for every in-cluster client that calls Stalwart directly instead of
+      # through nginx (internal API clients, metrics scrape); pure noise.
+      http.x-forwarded-missing: true
     eventsPolicy: exclude
     '@type': Stdout
 ---
