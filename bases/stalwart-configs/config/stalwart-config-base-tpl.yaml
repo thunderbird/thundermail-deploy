@@ -63,7 +63,10 @@ value:
     description: 'Accounts Keycloak OIDC directory'
     issuerUrl: '__OIDC_ISSUER_URL__'
     claimUsername: username
-    claimName: name
+    # Accounts owns the account description (display name) and sets it at
+    # account creation. Do not let Stalwart overwrite it from the OIDC `name`
+    # claim on login. Must be an explicit null: omitting it defaults to `name`.
+    claimName: null
 ---
 '@type': update
 object: Authentication
