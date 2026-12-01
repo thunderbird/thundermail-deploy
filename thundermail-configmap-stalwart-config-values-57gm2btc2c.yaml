@@ -48,10 +48,12 @@ data:
         '@type': Daily
         hour: 4
         minute: 0
+    spamPolicy:
+      scoreSpam: 8.0
 immutable: true
 kind: ConfigMap
 metadata:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
-  name: stalwart-config-values-tdth75g5gk
+  name: stalwart-config-values-57gm2btc2c
   namespace: thundermail
