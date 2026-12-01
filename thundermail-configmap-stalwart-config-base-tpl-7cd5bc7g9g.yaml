@@ -66,7 +66,10 @@ data:
         description: 'Accounts Keycloak OIDC directory'
         issuerUrl: '__OIDC_ISSUER_URL__'
         claimUsername: username
-        claimName: name
+        # Accounts owns the account description (display name) and sets it at
+        # account creation. Do not let Stalwart overwrite it from the OIDC `name`
+        # claim on login. Must be an explicit null: omitting it defaults to `name`.
+        claimName: null
     ---
     '@type': update
     object: Authentication
@@ -536,5 +539,5 @@ kind: ConfigMap
 metadata:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
-  name: stalwart-config-base-tpl-cfchb76c4c
+  name: stalwart-config-base-tpl-7cd5bc7g9g
   namespace: thundermail
