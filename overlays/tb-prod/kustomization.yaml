@@ -49,8 +49,9 @@ patches:
       - op: add
         path: /spec/template/spec/containers/0/startupProbe
         value:
-          tcpSocket:
-            port: 8080
+          exec:
+            command: ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+          timeoutSeconds: 3
           periodSeconds: 10
           failureThreshold: 180
       - op: add
