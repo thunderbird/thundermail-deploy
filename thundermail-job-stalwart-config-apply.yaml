@@ -241,7 +241,7 @@ spec:
       restartPolicy: Never
       volumes:
       - configMap:
-          name: stalwart-config-base-tpl-d6ctfhkgd9
+          name: stalwart-config-base-tpl-dfbd9dtmbc
         name: stalwart-config-template
       - configMap:
           name: stalwart-config-values-tdth75g5gk
