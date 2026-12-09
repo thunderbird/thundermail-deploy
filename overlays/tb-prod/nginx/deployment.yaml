@@ -10,8 +10,9 @@ spec:
       # The AWS Load Balancer Controller sets one condition per NLB target group, so a new pod turns
       # Ready only once all six target groups report it healthy. Each name is the nginx Service's
       # TargetGroupBinding for that port (`kubectl -n thundermail get targetgroupbindings`). The name
-      # changes if the Service is recreated or a port, protocol or health check changes. Until this
-      # list matches again, new pods stay unready and the rollout stalls with the old pods serving.
+      # changes if the Service is recreated, or a port, the protocol, the target type, or the health
+      # check protocol or interval changes. Until this list matches again, new pods stay unready and
+      # the rollout stalls with the old pods serving.
       # The gates are listed here rather than injected through the namespace label, because the
       # label would also gate the Stalwart pods on the stalwart-admin NLB.
       readinessGates:

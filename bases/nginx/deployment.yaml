@@ -21,7 +21,7 @@ spec:
       labels:
         app: stalwart-nginx
     spec:
-      # preStop sleep (30s) plus the time nginx gets to close its connections after SIGQUIT (30s).
+      # 30s preStop sleep, then up to 30s for nginx to drain after SIGQUIT before the SIGKILL.
       terminationGracePeriodSeconds: 60
       containers:
         - name: nginx
