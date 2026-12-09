@@ -7,6 +7,11 @@ metadata:
 spec:
   template:
     spec:
+      # SETUP: If nginx sits behind an NLB with IP targets, list one readiness gate per target group
+      # so a new pod only turns Ready once the NLB reports it healthy. Get the names after the
+      # Service exists: `kubectl -n <namespace> get targetgroupbindings`. See overlays/tb-prod.
+      # readinessGates:
+      #   - conditionType: target-health.elbv2.k8s.aws/<targetgroupbinding name>
       containers:
         - name: nginx
           image: nginx:1.31.10@sha256:a786635fd3c7b9a57ea089ab1c0713e510f3b548b65fe699ce3d59e4a926b37e

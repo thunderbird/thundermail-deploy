@@ -1,0 +1,16 @@
+---
+# Node drains and other voluntary evictions take down at most one nginx pod at a time.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: nginx
+  namespace: thundermail
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  maxUnavailable: 1
+  # A pod that never turns Ready, e.g. a readiness gate that never passes, must not block a drain.
+  unhealthyPodEvictionPolicy: AlwaysAllow
+  selector:
+    matchLabels:
+      app: stalwart-nginx

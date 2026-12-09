@@ -5,5 +5,6 @@ metadata:
   name: nginx
   namespace: thundermail
 spec:
-  minReplicas: 1
-  maxReplicas: 1
+  # Two pods, so a rollout or a node drain always leaves one serving.
+  minReplicas: 2
+  maxReplicas: 2
