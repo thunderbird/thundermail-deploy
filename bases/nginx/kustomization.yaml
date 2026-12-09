@@ -5,6 +5,7 @@ resources:
   - configmap.yaml
   - deployment.yaml
   - hpas.yaml
+  - pdb.yaml
   - security-group-policy.yaml
   - service.yaml
 

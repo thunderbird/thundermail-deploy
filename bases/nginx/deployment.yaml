@@ -7,6 +7,12 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "3"
 spec:
+  # Start the new pod before stopping an old one, so a ready pod is always serving.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: stalwart-nginx
@@ -15,6 +21,8 @@ spec:
       labels:
         app: stalwart-nginx
     spec:
+      # 30s preStop sleep, then up to 30s for nginx to drain after SIGQUIT before the SIGKILL.
+      terminationGracePeriodSeconds: 60
       containers:
         - name: nginx
           image: nginx:1.31.10@sha256:a786635fd3c7b9a57ea089ab1c0713e510f3b548b65fe699ce3d59e4a926b37e
@@ -53,6 +61,12 @@ spec:
               port: nginx-health
             initialDelaySeconds: 30
             periodSeconds: 10
+          # The NLB keeps sending new connections to a target for a short while after it starts
+          # deregistering. Keep nginx listening until that stops.
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 30
           volumeMounts:
             - name: nginx-config-dir
               mountPath: /etc/nginx
