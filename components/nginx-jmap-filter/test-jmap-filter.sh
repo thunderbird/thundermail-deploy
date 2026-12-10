@@ -3,7 +3,6 @@ set -euo pipefail
 
 overlay=${1:?usage: $0 <overlay dir>}
 engine=${CONTAINER_ENGINE:-$(command -v podman || command -v docker)}
-image=${NGINX_IMAGE:-docker.io/library/nginx:1.31.10@sha256:a786635fd3c7b9a57ea089ab1c0713e510f3b548b65fe699ce3d59e4a926b37e}
 python=${PYTHON_IMAGE:-docker.io/library/python:3.13-slim}
 name=jmap-filter-$$
 containers=("$name-edge" "$name-mock" "$name-wsecho" "$name-eventsource")
@@ -17,6 +16,11 @@ cleanup() {
 trap cleanup EXIT
 
 kubectl kustomize "$overlay" > "$work/rendered.yaml"
+# Test the nginx image the overlay deploys, unless NGINX_IMAGE overrides it.
+image=${NGINX_IMAGE:-$(yq 'select(.kind == "Deployment" and .metadata.name == "nginx") | .spec.template.spec.containers[] | select(.name == "nginx") | .image' "$work/rendered.yaml")}
+[[ $image == */* ]] || image=docker.io/library/$image
+[[ $image == *@sha256:* ]] || { echo "$overlay: nginx image '$image' is not pinned by digest" >&2; exit 1; }
+echo "image: $image"
 mkdir -p "$work/etc" "$work/ssl" "$work/py"
 yq 'select(.kind == "ConfigMap" and .metadata.name == "nginx-config") | .data["nginx.conf"]' "$work/rendered.yaml" > "$work/etc/nginx.conf"
 yq 'select(.kind == "ConfigMap" and .metadata.name == "nginx-config") | .data["jmap.js"]' "$work/rendered.yaml" > "$work/etc/jmap.js"
