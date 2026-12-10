@@ -483,17 +483,17 @@ value:
 object: Security
 value:
   abuseBanRate:
-    count: 35
-    period: 86400000 # 24 hours
-  abuseBanPeriod: null
+    count: 60
+    period: 3600000 # 1 hour
+  abuseBanPeriod: 14400000 # 4 hours
   authBanRate:
     count: __AUTH_BAN_RATE_COUNT__
     period: 86400000 # 24 hours
-  authBanPeriod: null
+  authBanPeriod: 14400000 # 4 hours
   loiterBanRate:
     count: 150
     period: 86400000 # 24 hours
-  loiterBanPeriod: null
+  loiterBanPeriod: 14400000 # 4 hours
   scanBanPaths:
     '*.php*': true
     '*.cgi*': true
@@ -510,7 +510,7 @@ value:
   scanBanRate:
     count: __SCAN_BAN_RATE_COUNT__
     period: 86400000 # 24 hours
-  scanBanPeriod: null
+  scanBanPeriod: 86400000 # 24 hours
 ---
 '@type': upsert
 object: WebHook
