@@ -306,7 +306,7 @@ Change the "Tracer type" to "Console". Scroll down and click `🖫 Save`.
 
 ## Metrics
 
-Stalwart has a built-in Prometheus exporter, served at `/metrics/prometheus` on every HTTP listener. The configuration template (`bases/stalwart-configs/config/stalwart-config-base-tpl.yaml`) enables it in the `Metrics` object with HTTP basic auth: the username is `prometheus`, and the password is read from the `STALWART_METRICS_PASSWORD` environment variable, which the stalwart Deployment takes from the `stalwart-metrics-scrape` Secret. That Secret is an ExternalSecret; each overlay points it at a Secrets Manager entry with two properties, `username` (must be `prometheus`) and `password`.
+Stalwart has a built-in Prometheus exporter, served at `/metrics/prometheus` on every HTTP listener. The configuration template (`bases/stalwart-configs/config/stalwart-config-base-tpl.yaml`, promoted through Kargo as described in [its README](../bases/stalwart-configs/README.md)) enables it in the `Metrics` object with HTTP basic auth: the username is `prometheus`, and the password is read from the `STALWART_METRICS_PASSWORD` environment variable, which the stalwart Deployment takes from the `stalwart-metrics-scrape` Secret. That Secret is an ExternalSecret; each overlay points it at a Secrets Manager entry with two properties, `username` (must be `prometheus`) and `password`.
 
 Three things keep the endpoint private:
 

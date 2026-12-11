@@ -7,6 +7,8 @@
 - `bases`: Contains the base manifests to Kustomize. Key environment-specific information is omitted in these files.
     - `nginx`: Contains the base manifests describing the nginx proxy for Stalwart
     - `stalwart-mail`: Contains the base manifests describing the Stalwart installation
+    - `stalwart-configs`: Contains the Stalwart settings template and the Job that applies it. Changes are
+        promoted by Kargo, not by the main Argo CD Application. See [its README](../bases/stalwart-configs/README.md).
 - `docs`: This project's documentation.
 - `overlays`: Contains Kustomize patches for different installations. See ["Overlay Structure"](#overlay-structure) below.
 - `util`: Contains offhand scripts useful to this repo
