@@ -2,8 +2,10 @@
 
 This base holds the Stalwart server settings shared by all Thundermail
 deployments, and the Job that applies them. Changes do **not** ship through the
-normal `stalwart-mail` Argo CD Application. Kargo promotes them, using the
-`tb-stalwart-configs` project in platform-infrastructure.
+main `tb-<env>-thundermail` Argo CD Applications that deploy the rest of the
+repo on merge. Kargo promotes them, using the `tb-stalwart-configs` project in
+platform-infrastructure. See [How Deployments Work](../../docs/deployments.md)
+for how the two paths compare.
 
 > **Stalwart 0.16.x only.** The template's object model (`'@type'`
 > upsert/reconcile documents) and the `stalwart-cli` `apply`/`create action/...`
@@ -65,7 +67,14 @@ ConfigMap (`config/values.yaml`) and any per-environment resources:
 
 ### Promoting to production
 
-After your PR merges and the change looks right on tb-stage:
+Kargo doesn't enforce an order between environments. Prod Freight comes
+straight from the prod preview branch, so you can promote prod before stage
+has applied or been checked. An overlay change only affects its own
+environment. A change in this base reaches all three: dev at PR time, then
+stage and prod Freight from the same merge. If the change affects stage too,
+check it there before you promote prod.
+
+After your PR merges:
 
 1. Open the Kargo project:
    <https://kargo.pi.thunderbird.net/project/tb-stalwart-configs>
