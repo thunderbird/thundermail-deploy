@@ -7,9 +7,10 @@ This project is installed into Kubernetes clusters at Thundermail through [Pulum
 
 ## Documentation
 
+- [How Deployments Work](./docs/deployments.md): what happens when you merge to `main`, and CI
 - [Deployment Platform Components](./docs/components.md)
 - [Repo Structure](./docs/repo-structure.md)
-- [New Deployments](./docs/new-deployments.md)
+- [How to Prepare a new Thundermail Deployment Environment](./docs/new-deployments.md)
 - [Configuration](./docs/configuration.md)
 - [NeonDB Setup](./docs/neondb.md)
 - [Development and Debugging](./docs/development.md)
