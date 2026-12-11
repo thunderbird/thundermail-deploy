@@ -152,8 +152,9 @@ branches, so prod will have Freight waiting for
 1. Use a new `__MY_VALUE__` token in the template.
 2. Add a matching `sub(...)` (for strings and keys) or an assignment (for whole
    values) to the yq expression in `job.yaml`.
-3. Add `myValue` to **every** overlay's `values.yaml`. If one is missing,
-   `render-config` fails with `unrendered placeholder`.
+3. Add `myValue` to **every** overlay's `values.yaml`. Check that every overlay
+   supplies it; a missing value can replace the token with `null`, which the
+   `unrendered placeholder` check does not catch.
 
 **Pin a Stalwart CLI version for one deployment:** use the commented `images:`
 block in the overlay's `kustomization.yaml`. The image name must stay
