@@ -23,6 +23,9 @@ metadata:
     service.beta.kubernetes.io/aws-load-balancer-healthcheck-protocol: HTTP
     service.beta.kubernetes.io/aws-load-balancer-healthcheck-port: "8081"
     service.beta.kubernetes.io/aws-load-balancer-healthcheck-path: "/"
+    # A records for the MX target (PE-Routing#8), produced by resolve-service-load-balancer-hostname on the Cloudflare external-dns instance.
+    external-dns.alpha.kubernetes.io/hostname: mail.stage-thundermail.com
+    external-dns.alpha.kubernetes.io/ttl: "60"
 spec:
   ports:
     - port: 587
