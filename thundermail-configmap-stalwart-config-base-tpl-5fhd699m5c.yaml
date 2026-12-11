@@ -409,6 +409,19 @@ data:
         match: {}
         else: 'false'
     ---
+    # Lets an account send from any address on a custom domain whose catch-all delivers to it. Accounts
+    # maintains the 'wildcard-senders' lookup keys, '<account name>|<domain>' (thunderbird-accounts#1517).
+    # Existing addresses still go through the sender check, so no one can send as another account.
+    '@type': update
+    object: MtaStageAuth
+    value:
+      mustMatchSender:
+        match:
+          '0':
+            if: "key_exists('wildcard-senders', authenticated_as + '|' + sender_domain) && !is_local_address(sender)"
+            then: 'false'
+        else: 'true'
+    ---
     '@type': update
     object: MtaStageData
     value:
@@ -592,5 +605,5 @@ kind: ConfigMap
 metadata:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
-  name: stalwart-config-base-tpl-5d4kkm4h82
+  name: stalwart-config-base-tpl-5fhd699m5c
   namespace: thundermail
