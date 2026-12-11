@@ -510,8 +510,21 @@ data:
         count: 150
         period: 86400000 # 24 hours
       loiterBanPeriod: 14400000 # 4 hours
+      # Differs from Stalwart's default on purpose: do not restore '*.php*'
+      # (thunderbird/platform-infrastructure#1984). Stalwart bans the client IP on the first unrouted
+      # HTTP request whose path matches a glob ('*' and '?' only, case-insensitive, no negation).
+      # '*.php*' also matched the Nextcloud-style endpoints DAV clients probe (/remote.php/dav,
+      # /index.php/login/v2, /ocs/v2.php/...). The .php rules below match only a path ending in .php or
+      # .php plus one character, a .php followed by '.', ';', '%' or ':', or a Symfony *_dev.php
+      # front controller.
       scanBanPaths:
-        '*.php*': true
+        '*.php': true
+        '*.php?': true
+        '*.php.*': true
+        '*.php;*': true
+        '*.php%*': true
+        '*.php:*': true
+        '*_dev.php/*': true
         '*.cgi*': true
         '*.asp*': true
         '*/wp-*': true
@@ -605,5 +618,5 @@ kind: ConfigMap
 metadata:
   annotations:
     argocd.argoproj.io/compare-options: IgnoreExtraneous
-  name: stalwart-config-base-tpl-5fhd699m5c
+  name: stalwart-config-base-tpl-gc6c8tk7cm
   namespace: thundermail
